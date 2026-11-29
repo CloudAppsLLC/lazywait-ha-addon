@@ -16,6 +16,17 @@ arch:
   - armv7
   - amd64
 
+# AI accelerators for Loss Prevention vision: a Hailo-8 / Hailo-8L card
+# (/dev/hailo0, a second one /dev/hailo1) and an Intel iGPU for OpenVINO on x86
+# (/dev/dri/renderD128). The Supervisor maps only those present on the host and
+# skips the rest, so one list fits every box (Frigate's add-on maps the same).
+# Device access, not an API grant. Ship to master only after one real box has
+# UPDATED to a version carrying this.
+devices:
+  - /dev/hailo0
+  - /dev/hailo1
+  - /dev/dri/renderD128
+
 startup: services
 boot: auto
 # MUST be false for HA s6-overlay base images. init: true makes the Supervisor
