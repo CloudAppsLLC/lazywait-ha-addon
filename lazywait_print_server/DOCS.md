@@ -11,16 +11,31 @@ LazyWait Admin app.
 1. **Start** the add-on and turn on *Start on boot* and *Watchdog*.
 2. **Restart Home Assistant** (Settings → System → power icon → Restart Home
    Assistant) so it loads the LazyWait integration the add-on just installed.
-3. **Settings → Devices & services → Add integration → "LazyWait"**.
-4. In the LazyWait dashboard, open **Integrations → Home Assistant → Connect**,
-   copy the **pairing code** and enter it in Home Assistant. The dashboard
-   changes to **Connected**.
+3. In the LazyWait dashboard, open **Integrations → Home Assistant**, choose the
+   branch and click **Connect**. A **pairing code** appears; it is valid for
+   10 minutes.
+4. In Home Assistant, open **Settings → Devices & services**, click **Add
+   integration** (bottom right), search for **LazyWait** and type the code in the
+   **Pairing code** field. Leave the cloud URL as it is and click **Submit**. The
+   dashboard changes to **Connected**.
 
 You never enter LazyWait keys here: the device receives what it needs when you
 pair it.
 
 If you rotate or disconnect the connection from the dashboard, Home Assistant
 asks for a fresh pairing code.
+
+### Can't find where to enter the code?
+
+- **LazyWait is not in the Add integration list.** Home Assistant has not been
+  restarted since this add-on first started. Its **Log** tab should show
+  `LazyWait integration v… installed.` Restart Home Assistant.
+- **The dashboard shows Connected and no code.** That branch is already paired
+  with a Home Assistant. Click **Rotate code** to get a code for a new or
+  replacement box. The box paired now stops until it is paired again.
+- **LazyWait is already set up here.** After **Rotate code** or **Disconnect** it
+  asks for the new code by itself: under Settings → Devices & services, open the
+  LazyWait entry that asks for attention and enter it there.
 
 ## Updating
 
